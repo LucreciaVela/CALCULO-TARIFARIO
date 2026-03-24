@@ -337,6 +337,12 @@ body{
 .vder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 .vder-item{display:flex;flex-direction:column;gap:3px}
 .vdi-code{font-size:12px;font-weight:700;color:#4ade80}
+.vg-title{font-size:10px;font-weight:700;color:var(--primary-700);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--neutral-200)}
+.vtec-details{border:1px dashed var(--neutral-300);border-radius:var(--radius);padding:12px 16px;background:var(--neutral-50);margin-top:4px}
+.vtec-summary{font-size:12px;font-weight:600;color:var(--neutral-600);cursor:pointer;list-style:none;padding:4px 0;user-select:none}
+.vtec-summary::-webkit-details-marker{display:none}
+.vtec-summary::before{content:'▶  ';font-size:10px}
+details[open]>.vtec-summary::before{content:'▼  '}
 .vdi-label{font-size:10px;color:var(--primary-300)}
 .vdi-value{font-size:18px;font-weight:700;color:var(--white);font-family:'Merriweather',serif}
 
@@ -543,29 +549,67 @@ body{
 </div>
 
 <!-- Panel de Variables Dec 254/03 -->
-<div class="vpanel">
-  <div class="vtab-main">
-    <button class="vton" onclick="vMainTab(this,'vt-vars')">VARIABLES</button>
-    <button onclick="vMainTab(this,'vt-fijos')">FIJOS</button>
-  </div>
-  <!-- Sub-tabs VARIABLES -->
-  <div id="vt-vars">
-    <div class="vtab-sub">
-      <button class="vson" onclick="vSubTab(this,'vs-sueldos')">Sueldos</button>
-      <button onclick="vSubTab(this,'vs-seguros')">Seguros</button>
-      <button onclick="vSubTab(this,'vs-comb')">Combustible</button>
-      <button onclick="vSubTab(this,'vs-neum')">Neumáticos</button>
-      <button onclick="vSubTab(this,'vs-veh')">Vehículos</button>
-      <button onclick="vSubTab(this,'vs-otros')">Otros</button>
-      <button onclick="vSubTab(this,'vs-oper')">Operativos</button>
+<div class="panel">
+  <div class="panel-h"><h3>Datos Variables del Período</h3><span class="badge">Actualizar cada mesa</span></div>
+  <div class="panel-b" style="display:flex;flex-direction:column;gap:20px">
+
+    <div>
+      <div class="vg-title">Sueldos y Seguros del Personal</div>
+      <div class="dgrid">
+        <div class="dcard"><h5>Sbcu – Sueldo básico conducción metrop. ($)</h5><input type="number" step="0.01" id="dv_Sbcu" value="1428395" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>SBcg – Sueldo básico conducción rural ($)</h5><input type="number" step="0.01" id="dv_SBcg" value="1428395" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>SNR – Sueldo no remunerativo ($)</h5><input type="number" step="0.01" id="dv_SNR" value="351668" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>MT – Prima seguro personal anual ($)</h5><input type="number" step="0.01" id="dv_MT" value="929964.97" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>U – Costo uniformes ($)</h5><input type="number" step="0.01" id="dv_U" value="247936.41" oninput="updDeriv()"></div>
+      </div>
     </div>
-    <div class="vtab-content">
-      <!-- Sueldos -->
-      <div class="vtab-pane vpon" id="vs-sueldos">
+
+    <div>
+      <div class="vg-title">Precios e Insumos</div>
+      <div class="dgrid">
+        <div class="dcard"><h5>Gm – Precio gasoil ($/lt)</h5><input type="number" step="0.01" id="dv_Gm" value="1138.60" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>L – Precio aceite motor ($/lt)</h5><input type="number" step="0.01" id="dv_L" value="3698.80" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Mp – Prima seguro vehículos mensual ($)</h5><input type="number" step="0.01" id="dv_Mp" value="123351.22" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>E – Costo lavado y engrase/veh ($)</h5><input type="number" step="0.01" id="dv_E" value="10854.01" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Pp – Patente anual ponderada ($)</h5><input type="number" step="0.01" id="dv_Pp" value="556412.40" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Taa – Tasa por asiento anual ($)</h5><input type="number" step="1" id="dv_Taa" value="410" oninput="updDeriv()"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="vg-title">Neumáticos</div>
+      <div class="dgrid">
+        <div class="dcard"><h5>Nc – Precio neumático chico/mediano ($)</h5><input type="number" step="0.01" id="dv_Nc" value="564597.79" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Ng – Precio neumático grande ($)</h5><input type="number" step="0.01" id="dv_Ng" value="628219" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Cnc – Consumo neum. 2 ejes (und/km)</h5><input type="number" step="0.000001" id="dv_Cnc" value="0.00011" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Cng – Consumo neum. 3 ejes (und/km)</h5><input type="number" step="0.000001" id="dv_Cng" value="0.00019" oninput="updDeriv()"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="vg-title">Valores de Unidades</div>
+      <div class="dgrid">
+        <div class="dcard"><h5>Vc – Valor veh. chico 0km ($)</h5><input type="number" step="1" id="dv_Vc" value="176241933.25" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Vm – Valor veh. mediano 0km ($)</h5><input type="number" step="1" id="dv_Vm" value="255808926" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Vg – Valor veh. grande 0km ($)</h5><input type="number" step="1" id="dv_Vg" value="406280584.5" oninput="updDeriv()"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="vg-title">Datos Operativos</div>
+      <div class="dgrid">
+        <div class="dcard"><h5>RTM – Recorrido total mensual (km)</h5><input type="number" step="1" id="dv_RTM" value="6827384" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>KmsM – Km mensuales metro (total)</h5><input type="number" step="1" id="dv_KmsM" value="2965815.61" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>KmsR – Km mensuales rural (total)</h5><input type="number" step="1" id="dv_KmsR" value="3861568.39" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Um – Unidades metro</h5><input type="number" step="0.01" id="dv_Um" value="312.67" oninput="updDeriv()"></div>
+        <div class="dcard"><h5>Ur – Unidades rural</h5><input type="number" step="0.01" id="dv_Ur" value="376.33" oninput="updDeriv()"></div>
+      </div>
+    </div>
+
+    <details class="vtec-details">
+      <summary class="vtec-summary">Parámetros técnicos (coeficientes fijos — modificar solo si cambia la normativa)</summary>
+      <div style="padding-top:14px">
         <div class="dgrid">
-          <div class="dcard"><h5>Sbcu – Sueldo básico conducción metrop. ($)</h5><input type="number" step="0.01" id="dv_Sbcu" value="1428395" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>SBcg – Sueldo básico conducción rural ($)</h5><input type="number" step="0.01" id="dv_SBcg" value="1428395" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>SNR – Sueldo no remunerativo ($)</h5><input type="number" step="0.01" id="dv_SNR" value="351668" oninput="updDeriv()"></div>
           <div class="dcard"><h5>Hn – Horas netas/mes</h5><input type="number" step="0.01" id="dv_Hn" value="192" oninput="updDeriv()"></div>
           <div class="dcard"><h5>IL – Coef. hs pagas no trabajadas</h5><input type="number" step="0.0001" id="dv_IL" value="1.2308" oninput="updDeriv()"></div>
           <div class="dcard"><h5>Ccm – Conductores/unidad metrop.</h5><input type="number" step="0.01" id="dv_Ccm" value="2.5" oninput="updDeriv()"></div>
@@ -578,78 +622,22 @@ body{
           <div class="dcard"><h5>Her – Hs extras/mes/veh rural</h5><input type="number" step="0.01" id="dv_Her" value="20" oninput="updDeriv()"></div>
           <div class="dcard"><h5>IMEm – Coef. hs extras metrop.</h5><input type="number" step="0.0001" id="dv_IMEm" value="1.6" oninput="updDeriv()"></div>
           <div class="dcard"><h5>IMEr – Coef. hs extras rural</h5><input type="number" step="0.0001" id="dv_IMEr" value="1.6" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>U – Costo uniformes ($)</h5><input type="number" step="0.01" id="dv_U" value="247936.41" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>MT – Prima seguro personal anual ($)</h5><input type="number" step="0.01" id="dv_MT" value="929964.97" oninput="updDeriv()"></div>
-        </div>
-      </div>
-      <!-- Seguros -->
-      <div class="vtab-pane" id="vs-seguros">
-        <div class="dgrid">
-          <div class="dcard"><h5>Mp – Prima seguro vehículos mensual ($)</h5><input type="number" step="0.01" id="dv_Mp" value="123351.22" oninput="updDeriv()"></div>
-        </div>
-      </div>
-      <!-- Combustible -->
-      <div class="vtab-pane" id="vs-comb">
-        <div class="dgrid">
-          <div class="dcard"><h5>Gm – Precio gasoil ($/lt)</h5><input type="number" step="0.01" id="dv_Gm" value="1138.60" oninput="updDeriv()"></div>
           <div class="dcard"><h5>ccvc – Consumo veh. chico (km/lt)</h5><input type="number" step="0.01" id="dv_ccvc" value="3.5" oninput="updDeriv()"></div>
           <div class="dcard"><h5>ccvm – Consumo veh. mediano (km/lt)</h5><input type="number" step="0.01" id="dv_ccvm" value="3.5" oninput="updDeriv()"></div>
           <div class="dcard"><h5>ccvg – Consumo veh. grande (km/lt)</h5><input type="number" step="0.01" id="dv_ccvg" value="3.25" oninput="updDeriv()"></div>
-        </div>
-      </div>
-      <!-- Neumáticos -->
-      <div class="vtab-pane" id="vs-neum">
-        <div class="dgrid">
-          <div class="dcard"><h5>Nc – Precio neumático chico/mediano ($)</h5><input type="number" step="0.01" id="dv_Nc" value="564597.79" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Ng – Precio neumático grande ($)</h5><input type="number" step="0.01" id="dv_Ng" value="628219" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Cnc – Consumo neum. 2 ejes (und/km)</h5><input type="number" step="0.000001" id="dv_Cnc" value="0.00011" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Cng – Consumo neum. 3 ejes (und/km)</h5><input type="number" step="0.000001" id="dv_Cng" value="0.00019" oninput="updDeriv()"></div>
-        </div>
-      </div>
-      <!-- Vehículos -->
-      <div class="vtab-pane" id="vs-veh">
-        <div class="dgrid">
-          <div class="dcard"><h5>Vc – Valor veh. chico 0km ($)</h5><input type="number" step="1" id="dv_Vc" value="176241933.25" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Vm – Valor veh. mediano 0km ($)</h5><input type="number" step="1" id="dv_Vm" value="255808926" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Vg – Valor veh. grande 0km ($)</h5><input type="number" step="1" id="dv_Vg" value="406280584.5" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Am – Antigüedad promedio flota (años)</h5><input type="number" step="0.1" id="dv_Am" value="8" oninput="updDeriv()"></div>
-        </div>
-      </div>
-      <!-- Otros -->
-      <div class="vtab-pane" id="vs-otros">
-        <div class="dgrid">
-          <div class="dcard"><h5>L – Precio aceite motor ($/lt)</h5><input type="number" step="0.01" id="dv_L" value="3698.80" oninput="updDeriv()"></div>
           <div class="dcard"><h5>Clvc – Consumo lubric. veh. chico (lt/km)</h5><input type="number" step="0.0001" id="dv_Clvc" value="0.0033" oninput="updDeriv()"></div>
           <div class="dcard"><h5>Clvmg – Consumo lubric. med/gde (lt/km)</h5><input type="number" step="0.0001" id="dv_Clvmg" value="0.0042" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>E – Costo lavado y engrase/veh ($)</h5><input type="number" step="0.01" id="dv_E" value="10854.01" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Pp – Patente anual ponderada ($)</h5><input type="number" step="0.01" id="dv_Pp" value="556412.40" oninput="updDeriv()"></div>
+          <div class="dcard"><h5>Am – Antigüedad promedio flota (años)</h5><input type="number" step="0.1" id="dv_Am" value="8" oninput="updDeriv()"></div>
           <div class="dcard"><h5>Pi – % Ingresos brutos (ej: 0.035)</h5><input type="number" step="0.001" id="dv_Pi" value="0" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Taa – Tasa por asiento anual ($)</h5><input type="number" step="1" id="dv_Taa" value="410" oninput="updDeriv()"></div>
-        </div>
-      </div>
-      <!-- Operativos -->
-      <div class="vtab-pane" id="vs-oper">
-        <div class="dgrid">
-          <div class="dcard"><h5>RTM – Recorrido total mensual (km)</h5><input type="number" step="1" id="dv_RTM" value="6827384" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>KmsM – Km mensuales metro (total)</h5><input type="number" step="1" id="dv_KmsM" value="2965815.61" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>KmsR – Km mensuales rural (total)</h5><input type="number" step="1" id="dv_KmsR" value="3861568.39" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Um – Unidades metro</h5><input type="number" step="0.01" id="dv_Um" value="312.67" oninput="updDeriv()"></div>
-          <div class="dcard"><h5>Ur – Unidades rural</h5><input type="number" step="0.01" id="dv_Ur" value="376.33" oninput="updDeriv()"></div>
           <div class="dcard"><h5>NPPE – Pasajeros equiv. que abonan boleto</h5><input type="number" step="0.0001" id="dv_NPPE" value="28.9741" oninput="updDeriv()"></div>
+          <div class="dcard"><h5>Ta – Tasa amortización anual (ej: 0.08)</h5><input type="number" step="0.001" id="dv_Ta" value="0.08" oninput="updDeriv()"></div>
+          <div class="dcard"><h5>Ti – Tasa interés sobre capital (ej: 0.10)</h5><input type="number" step="0.001" id="dv_Ti" value="0.10" oninput="updDeriv()"></div>
+          <div class="dcard"><h5>Vu – Vida útil (años)</h5><input type="number" step="1" id="dv_Vu" value="10" oninput="updDeriv()"></div>
+          <div class="dcard"><h5>Ai – Antigüedad ideal flota (años)</h5><input type="number" step="1" id="dv_Ai" value="5" oninput="updDeriv()"></div>
         </div>
       </div>
-    </div>
-  </div>
-  <!-- FIJOS tab content -->
-  <div id="vt-fijos" style="display:none">
-    <div class="vtab-content">
-      <div class="dgrid">
-        <div class="dcard"><h5>Ta – Tasa amortización anual (ej: 0.08)</h5><input type="number" step="0.001" id="dv_Ta" value="0.08" oninput="updDeriv()"></div>
-        <div class="dcard"><h5>Ti – Tasa interés sobre capital (ej: 0.10)</h5><input type="number" step="0.001" id="dv_Ti" value="0.10" oninput="updDeriv()"></div>
-        <div class="dcard"><h5>Vu – Vida útil (años)</h5><input type="number" step="1" id="dv_Vu" value="10" oninput="updDeriv()"></div>
-        <div class="dcard"><h5>Ai – Antigüedad ideal flota (años)</h5><input type="number" step="1" id="dv_Ai" value="5" oninput="updDeriv()"></div>
-      </div>
-    </div>
+    </details>
+
   </div>
 </div>
 
@@ -1224,54 +1212,65 @@ async function dlPDF(mod){
 async function dlWord(mod){
   const d=mod==='indice'?indiceData:decretoData;if(!d){toast('Primero calcule','er');return}
   try{
-  const DC=window.docx;
-  const{Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,AlignmentType,BorderStyle,WidthType,ShadingType}=DC;
-  const brd={style:BorderStyle.SINGLE,size:1,color:'CCCCCC'};const brds={top:brd,bottom:brd,left:brd,right:brd};
-  const hFill={fill:'13294B',type:ShadingType.CLEAR};const aFill={fill:'F1F6FC',type:ShadingType.CLEAR};
-  const cM={top:60,bottom:60,left:80,right:80};const TW=9360;
-  function mk(t,o={}){const w=o.w||TW/4;const cfg={borders:brds,width:{size:w,type:WidthType.DXA},margins:cM,children:[new Paragraph({alignment:o.a||AlignmentType.LEFT,children:[new TextRun({text:String(t),bold:o.b||false,size:o.s||17,color:o.c||'333333',font:'Arial'})]})]};if(o.sh)cfg.shading=o.sh;return new TableCell(cfg)}
-  const ch=[];
-  ch.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:60},children:[new TextRun({text:'INFORME T\u00C9CNICO CONJUNTO',bold:true,size:28,color:'13294B',font:'Arial'})]}));
-  ch.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:40},children:[new TextRun({text:'Gerencia Transporte y Subdirecci\u00F3n Costos y Tarifas',size:18,color:'666666',font:'Arial'})]}));
-  ch.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:40},children:[new TextRun({text:'ERSeP \u2014 Ente Regulador de los Servicios P\u00FAblicos',size:18,color:'666666',font:'Arial'})]}));
-  ch.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:160},border:{bottom:{style:BorderStyle.DOUBLE,size:4,color:'13294B'}},children:[new TextRun({text:'Mesa Tarifaria N\u00B0 '+(d.nroMesa||'\u2014')+' \u2014 Per\u00EDodo: '+d.periodo,bold:true,size:22,color:'13294B',font:'Arial'})]}));
+    const html=buildWordHtml(mod,d);
+    const blob=new Blob(['\ufeff',html],{type:'application/vnd.ms-word;charset=utf-8'});
+    const fn='Informe_ERSeP_Tarifario_'+safeFn(d.periodo)+'.doc';
+    window.saveAs(blob,fn);
+    toast('Word descargado: '+fn,'ok');
+  }catch(err){console.error('Error Word:',err);toast('Error Word: '+err.message,'er')}
+}
 
+function buildWordHtml(mod,d){
+  const st=`<style>
+    body{font-family:Arial,sans-serif;font-size:10pt;margin:2cm 2.5cm}
+    h1{color:#13294B;font-size:14pt;text-align:center;border-bottom:2px solid #13294B;padding-bottom:6pt;margin-bottom:4pt}
+    .sub{font-size:10pt;color:#666666;text-align:center;margin-bottom:4pt}
+    .mesa{font-size:11pt;font-weight:bold;color:#13294B;text-align:center;margin-bottom:14pt}
+    h2{color:#13294B;font-size:11pt;margin-top:14pt;margin-bottom:6pt;border-bottom:1px solid #BDD5F0;padding-bottom:3pt}
+    p{margin:3pt 0;font-size:10pt}
+    table{width:100%;border-collapse:collapse;margin:6pt 0;font-size:9pt}
+    th{background:#13294B;color:#FFFFFF;padding:5pt 7pt;text-align:left;font-weight:bold}
+    th.r{text-align:right}
+    td{padding:4pt 7pt;border:1pt solid #CCCCCC;vertical-align:top}
+    tr:nth-child(even) td{background:#F1F6FC}
+    .tr-cat td{background:#E3EEF9;font-weight:bold}
+    .tr-tot td{background:#13294B;color:#FFFFFF;font-weight:bold}
+    .r{text-align:right}
+    .note{font-size:8pt;color:#666666;margin-top:16pt;border-top:1pt solid #CCCCCC;padding-top:8pt}
+  </style>`;
+  let b=`<h1>INFORME TÉCNICO CONJUNTO</h1>`;
+  b+=`<p class="sub">Gerencia Transporte y Subdirección Costos y Tarifas — ERSeP — Ente Regulador de los Servicios Públicos</p>`;
+  b+=`<p class="mesa">Mesa Tarifaria N° ${d.nroMesa||'—'} — Período: ${d.periodo}</p>`;
   if(mod==='indice'){
-    ch.push(new Paragraph({spacing:{before:140,after:80},children:[new TextRun({text:'An\u00E1lisis de los Costos Medios Presupuestados (CMP)',bold:true,size:22,color:'13294B',font:'Arial'})]}));
-    const hRow=new TableRow({children:[mk('\u00CDtem de Costos',{w:2600,b:true,c:'FFFFFF',sh:hFill}),mk('Valor ($/km)',{w:1200,b:true,c:'FFFFFF',sh:hFill,a:AlignmentType.RIGHT}),mk('Pond.',{w:900,b:true,c:'FFFFFF',sh:hFill,a:AlignmentType.RIGHT}),mk('\u00CDndice',{w:1600,b:true,c:'FFFFFF',sh:hFill}),mk('Fte.',{w:800,b:true,c:'FFFFFF',sh:hFill}),mk('Tasa',{w:900,b:true,c:'FFFFFF',sh:hFill,a:AlignmentType.RIGHT}),mk('V. Nuevo',{w:1360,b:true,c:'FFFFFF',sh:hFill,a:AlignmentType.RIGHT})]});
-    const rows=[hRow];let alt=false;
-    for(const c of Object.values(d.cats)){const sh=alt?aFill:undefined;rows.push(new TableRow({children:[mk(c.nom,{w:2600,sh}),mk(fN(c.val,2),{w:1200,a:AlignmentType.RIGHT,sh}),mk(fP(c.pond),{w:900,a:AlignmentType.RIGHT,sh}),mk(c.idx,{w:1600,sh}),mk(c.fte,{w:800,sh}),mk(fP(c.tasa),{w:900,a:AlignmentType.RIGHT,sh}),mk(fN(c.nuevo,4),{w:1360,a:AlignmentType.RIGHT,sh})]}));alt=!alt}
-    const ts={fill:'E3EEF9',type:ShadingType.CLEAR};
-    rows.push(new TableRow({children:[mk('TOTAL',{w:2600,b:true,sh:ts}),mk(fN(d.totVal,2),{w:1200,b:true,a:AlignmentType.RIGHT,sh:ts}),mk('100%',{w:900,b:true,a:AlignmentType.RIGHT,sh:ts}),mk('',{w:1600,sh:ts}),mk('',{w:800,sh:ts}),mk(fP(d.tasaTot),{w:900,b:true,a:AlignmentType.RIGHT,sh:ts}),mk(fN(d.totNuevo,2),{w:1360,b:true,a:AlignmentType.RIGHT,sh:ts})]}));
-    ch.push(new Table({width:{size:TW,type:WidthType.DXA},columnWidths:[2600,1200,900,1600,800,900,1360],rows:rows}));
-    ch.push(new Paragraph({spacing:{before:160,after:80},children:[new TextRun({text:'Resultado',bold:true,size:22,color:'13294B',font:'Arial'})]}));
-    ch.push(new Paragraph({spacing:{after:40},children:[new TextRun({text:'TBK Base: ',size:18,font:'Arial'}),new TextRun({text:f$(d.tbk)+'/km sin IVA ('+d.resBase+')',bold:true,size:18,font:'Arial'})]}));
-    ch.push(new Paragraph({spacing:{after:40},children:[new TextRun({text:'TBK Resultante: ',size:18,font:'Arial'}),new TextRun({text:f$(d.tbkNew)+'/km sin IVA \u2014 '+f$(d.tbkNewIVA)+' con IVA 10,5%',bold:true,size:20,color:'13294B',font:'Arial'})]}));
-    ch.push(new Paragraph({spacing:{after:40},children:[new TextRun({text:'Incremento: '+fP(d.tasaTot)+' ('+f$(d.incAbs)+'/km)',bold:true,size:18,font:'Arial'})]}));
+    b+=`<h2>Análisis de los Costos Medios Presupuestados (CMP)</h2>`;
+    b+=`<table><tr><th>Ítem de Costos</th><th class="r">Valor ($/km)</th><th class="r">Pond.</th><th>Índice</th><th>Fuente</th><th class="r">Tasa (%)</th><th class="r">Valor Nuevo</th></tr>`;
+    for(const c of Object.values(d.cats)){
+      b+=`<tr><td>${c.nom}</td><td class="r">${fN(c.val,2)}</td><td class="r">${fP(c.pond)}</td><td>${c.idx}</td><td>${c.fte}</td><td class="r">${fP(c.tasa)}</td><td class="r">${fN(c.nuevo,4)}</td></tr>`;
+    }
+    b+=`<tr class="tr-cat"><td><strong>TOTAL CMP</strong></td><td class="r">${fN(d.totVal,2)}</td><td class="r">100%</td><td></td><td></td><td class="r">${fP(d.tasaTot)}</td><td class="r">${fN(d.totNuevo,2)}</td></tr>`;
+    b+=`</table>`;
+    b+=`<h2>Resultado</h2>`;
+    b+=`<p><strong>TBK Base:</strong> ${f$(d.tbk)}/km sin IVA (${d.resBase})</p>`;
+    b+=`<p><strong>TBK Resultante:</strong> ${f$(d.tbkNew)}/km sin IVA — ${f$(d.tbkNewIVA)} con IVA 10,5%</p>`;
+    b+=`<p><strong>Incremento:</strong> ${fP(d.tasaTot)} (${f$(d.incAbs)}/km)</p>`;
+    if(d.ipcVar!==null){b+=`<p><strong>Variación IPC:</strong> ${fP(d.ipcVar)} — ${d.cumpleTope?'Cumple tope Res. ERSeP N° 1/2024':'SUPERA el tope — requiere Audiencia Pública'}</p>`;}
   }else{
-    ch.push(new Paragraph({spacing:{before:140,after:80},children:[new TextRun({text:'Costos Medios Presupuestados \u2014 Decreto N\u00B0 254/03',bold:true,size:22,color:'13294B',font:'Arial'})]}));
-    const hRow=new TableRow({children:[mk('C\u00F3d.',{w:800,b:true,c:'FFFFFF',sh:hFill}),mk('Concepto',{w:5060,b:true,c:'FFFFFF',sh:hFill}),mk('$/km',{w:1750,b:true,c:'FFFFFF',sh:hFill,a:AlignmentType.RIGHT}),mk('% Inc.',{w:1750,b:true,c:'FFFFFF',sh:hFill,a:AlignmentType.RIGHT})]});
-    const rows=[hRow];
-    for(const[k,cat]of Object.entries(d.cats)){const cs={fill:'E3EEF9',type:ShadingType.CLEAR};rows.push(new TableRow({children:[mk('',{w:800,sh:cs}),mk(cat.n,{w:5060,b:true,sh:cs}),mk(fN(cat.t,4),{w:1750,b:true,a:AlignmentType.RIGHT,sh:cs}),mk(fP(cat.p),{w:1750,b:true,a:AlignmentType.RIGHT,sh:cs})]}));let alt2=false;cat.it.forEach(i=>{const p=d.cmp>0?i.val/d.cmp*100:0;const sh=alt2?aFill:undefined;rows.push(new TableRow({children:[mk(i.code,{w:800,sh}),mk(i.label,{w:5060,sh}),mk(fN(i.val,4),{w:1750,a:AlignmentType.RIGHT,sh}),mk(fP(p),{w:1750,a:AlignmentType.RIGHT,sh})]}));alt2=!alt2})}
-    const ts2={fill:'13294B',type:ShadingType.CLEAR};
-    rows.push(new TableRow({children:[mk('',{w:800,c:'FFFFFF',sh:ts2}),mk('CMP TOTAL',{w:5060,b:true,c:'FFFFFF',sh:ts2}),mk(fN(d.cmp,4),{w:1750,b:true,c:'FFFFFF',a:AlignmentType.RIGHT,sh:ts2}),mk('100%',{w:1750,b:true,c:'FFFFFF',a:AlignmentType.RIGHT,sh:ts2})]}));
-    ch.push(new Table({width:{size:TW,type:WidthType.DXA},columnWidths:[800,5060,1750,1750],rows:rows}));
-    ch.push(new Paragraph({spacing:{before:160,after:80},children:[new TextRun({text:'Resultado',bold:true,size:22,color:'13294B',font:'Arial'})]}));
-    ch.push(new Paragraph({spacing:{after:40},children:[new TextRun({text:'TBK Decreto 254/03: ',size:18,font:'Arial'}),new TextRun({text:f$(d.tbkCalc)+'/km sin IVA \u2014 '+f$(d.tbkConIVA)+'/km con IVA 10,5%',bold:true,size:20,color:'13294B',font:'Arial'})]}));
-    ch.push(new Paragraph({spacing:{after:40},children:[new TextRun({text:'RTM: '+fN(d.rtm,0)+' km',size:18,font:'Arial'})]}));
+    b+=`<h2>Costos Medios Presupuestados — Decreto N° 254/03</h2>`;
+    b+=`<table><tr><th>Cód.</th><th>Concepto</th><th class="r">$/km</th><th class="r">% sobre CMP</th></tr>`;
+    for(const[,cat] of Object.entries(d.cats)){
+      b+=`<tr class="tr-cat"><td></td><td><strong>${cat.n}</strong></td><td class="r"><strong>${fN(cat.t,4)}</strong></td><td class="r"><strong>${fP(cat.p)}</strong></td></tr>`;
+      for(const i of cat.it){const p=d.cmp>0?i.val/d.cmp*100:0;b+=`<tr><td>${i.code}</td><td>${i.label}</td><td class="r">${fN(i.val,4)}</td><td class="r">${fP(p)}</td></tr>`;}
+    }
+    b+=`<tr class="tr-tot"><td></td><td><strong>CMP TOTAL</strong></td><td class="r"><strong>${fN(d.cmp,4)}</strong></td><td class="r"><strong>100%</strong></td></tr>`;
+    b+=`</table>`;
+    b+=`<h2>Resultado</h2>`;
+    b+=`<p><strong>TBK Decreto 254/03:</strong> ${f$(d.tbkCalc)}/km sin IVA — ${f$(d.tbkConIVA)}/km con IVA 10,5%</p>`;
+    b+=`<p><strong>RTM:</strong> ${fN(d.rtm,0)} km</p>`;
   }
-  ch.push(new Paragraph({spacing:{before:240,after:80},children:[new TextRun({text:'Conclusi\u00F3n',bold:true,size:22,color:'13294B',font:'Arial'})]}));
-  ch.push(new Paragraph({spacing:{after:60},children:[new TextRun({text:'El presente informe t\u00E9cnico ha sido elaborado conforme a la normativa vigente. Los valores expuestos quedan sujetos a la consideraci\u00F3n de la Mesa de Estudio de la Tarifa del Transporte Interurbano de Pasajeros de la Provincia de C\u00F3rdoba.',size:18,font:'Arial',color:'555555'})]}));
-
-  const docObj=new Document({
-    styles:{default:{document:{run:{font:'Arial',size:18}}}},
-    sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:1440,right:1200,bottom:1440,left:1200}}},children:ch}]
-  });
-  const blob=await Packer.toBlob(docObj);
-  const fn='Informe_ERSeP_Tarifario_'+safeFn(d.periodo)+'.docx';
-  window.saveAs(blob,fn);
-  toast('Word descargado: '+fn,'ok');
-  }catch(err){console.error('Error Word:',err);toast('Error generando Word: '+err.message,'er')}
+  b+=`<h2>Conclusión</h2>`;
+  b+=`<p>El presente informe técnico ha sido elaborado conforme a la normativa vigente. Los valores expuestos quedan sujetos a la consideración de la Mesa de Estudio de la Tarifa del Transporte Interurbano de Pasajeros de la Provincia de Córdoba.</p>`;
+  b+=`<p class="note">ERSeP — Ente Regulador de los Servicios Públicos — Córdoba, Argentina</p>`;
+  return `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'>${st}</head><body>${b}</body></html>`;
 }
 
 /* ═══ INIT ═══ */
